@@ -10,7 +10,7 @@ if [ -d "$HOME/go/bin" ]; then
 fi
 
 export PNPM_HOME="$HOME/.local/share/pnpm"
-PATH="$PNPM_HOME:$HOME/.node_modules/bin:$PATH"
+PATH="$PNPM_HOME/bin:$PNPM_HOME:$HOME/.node_modules/bin:$PATH"
 
 # remove absolute path leaks in release binary (rust)
 export RUSTFLAGS="--remap-path-prefix $HOME=~"
