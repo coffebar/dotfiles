@@ -8,4 +8,7 @@ hl.monitor({
 	scale = "1",
 	mirror = "eDP-1",
 })
+-- crab
 hl.monitor({ output = "desc:BOE 0x094C", mode = "1920x1200@60", position = "0x1440", scale = "1" })
+-- e15p
+hl.monitor({ output = "desc:AU Optronics 0xE48D", mode = "1920x1080@60", position = "0x1440", scale = "1" })
