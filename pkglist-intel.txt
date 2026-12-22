@@ -53,6 +53,7 @@ file-roller
 firefox
 foot
 foot-terminfo
+fprintd
 freerdp
 fuse2
 fuse3
