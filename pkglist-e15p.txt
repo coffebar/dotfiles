@@ -9,7 +9,6 @@ ansible
 ansible-lint
 aquamarine
 arc-gtk-theme
-arc-solid-gtk-theme
 autoconf
 automake
 autopep8
@@ -176,8 +175,6 @@ python-passlib
 python-pip
 python-uv
 python-virtualenv
-qbs
-qt6-tools
 reflector
 remmina
 resvg
@@ -250,7 +247,6 @@ wtype
 xdg-desktop-portal-hyprland
 xdg-user-dirs
 xdg-utils
-xerces-c
 xf86-input-synaptics
 xf86-video-intel
 yarn
