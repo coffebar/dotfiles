@@ -118,6 +118,7 @@ lazygit
 lftp
 libappindicator-gtk2
 libdv
+libfprint
 libinput-gestures
 libpulse
 libreoffice-fresh
