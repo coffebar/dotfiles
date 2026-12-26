@@ -51,26 +51,32 @@ if ! command -v yay; then
 	yay -Y --gendb
 fi
 
-pkglist_file1="$HOME/pkglist-intel.txt"
-pkglist_file2="$HOME/pkglist-nvidia.txt"
-pkglist_file3="$HOME/pkglist-nvidia-xorg.txt"
+# every machine has its own list: pkglist-<hostname>.txt
+# choose the one with the closest hardware
+set -- "$HOME"/pkglist-*.txt
 
 echo "Available package lists:"
-echo "1) $pkglist_file1"
-echo "2) $pkglist_file2"
-echo "3) $pkglist_file3"
-echo "Please select a package list (1-3):"
+i=0
+for file in "$@"; do
+	i=$((i + 1))
+	echo "$i) $file"
+done
+echo "Please select a package list (1-$#):"
 
 # Read user input
-read selection
+read -r selection
 
 # Determine the selected file
-case "$selection" in
-    1) PKG_FILE="$pkglist_file1" ;;
-    2) PKG_FILE="$pkglist_file2" ;;
-    3) PKG_FILE="$pkglist_file3" ;;
-    *) echo "Invalid selection. Exiting." >&2; exit 1 ;;
-esac
+PKG_FILE=""
+i=0
+for file in "$@"; do
+	i=$((i + 1))
+	[ "$selection" = "$i" ] && PKG_FILE="$file"
+done
+if [ ! -f "$PKG_FILE" ]; then
+	echo "Invalid selection. Exiting." >&2
+	exit 1
+fi
 
 confirm "Do you want to install packages from $PKG_FILE?" || exit
 
@@ -112,8 +118,8 @@ gpg --decrypt --output ~/.config/github-copilot/hosts.json ~/.config/github-copi
 # copy ksnip config
 cp -f ~/.config/ksnip/ksnip.example.conf ~/.config/ksnip/ksnip.conf
 
-# setup pacman hook to update pkglist file automatically
-pacman-setup-hooks "$PKG_FILE"
+# setup pacman hook to update this machine's pkglist file automatically
+~/.local/bin/pacman-setup-hooks
 
 # setup keepassxc password
 echo "Configuring secret-tool for KeePassXC"

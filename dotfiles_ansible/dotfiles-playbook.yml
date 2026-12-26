@@ -76,37 +76,6 @@
               - "Battery present: {{ 'YES' if has_battery else 'NO' }}"
               - "Session type: {{ session_type_check.stdout | default('unknown') }}"
 
-        # Interactive package profile selection based on detected hardware
-        # Different GPU types require different driver packages:
-        # - Intel: Open-source drivers (mesa, vulkan-intel)
-        # - NVIDIA Wayland: Proprietary drivers optimized for Wayland
-        # - NVIDIA Xorg: Proprietary drivers with Xorg-specific packages
-        - name: Select package profile
-          pause:
-            prompt: |2
-
-              Select package installation profile:
-              1) Intel GPU packages (pkglist-intel.txt)
-              2) NVIDIA GPU packages (pkglist-nvidia.txt)
-              3) NVIDIA Xorg packages (pkglist-nvidia-xorg.txt)
-              4) Skip package installation
-
-              Recommended based on detected {{ gpu_type | upper }} GPU: {{
-                '2' if gpu_type == 'nvidia' and session_type_check.stdout != 'x11' else
-                '3' if gpu_type == 'nvidia' and session_type_check.stdout == 'x11' else
-                '1'
-              }}
-
-              Enter choice (1-4, invalid input defaults to Skip)
-          register: package_profile_choice
-
-        # Map user choice to package profile filename
-        # Defaults to skip for invalid input to avoid installing wrong packages
-        - name: Set selected package profile
-          set_fact:
-            selected_package_profile: "{{ 'intel' if package_profile_choice.user_input == '1' else 'nvidia' if package_profile_choice.user_input == '2' else 'nvidia-xorg'
-              if package_profile_choice.user_input == '3' else 'skip' if package_profile_choice.user_input == '4' else 'skip' }}"
-
   tasks:
     # Basic system setup (from original script)
     - name: System Setup

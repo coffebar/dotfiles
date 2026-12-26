@@ -1,5 +1,8 @@
 #!/bin/bash
 # This script installs 2 pacman hooks.
+# Usage: pacman-setup-hooks [file]
+# Where [file] is the path to store the package list,
+# by default each machine has its own: ~/pkglist-<hostname>.txt
 
 # 1. Crete a pacman hook to run after a package is installed or deleted
 # to update the list of explicitly installed packages.
@@ -21,14 +24,12 @@ write_hook() {
 	sudo install -o root -g root -m 644 /dev/stdin "$1"
 }
 
-# check if the user provided a file to store the package list
-if [ -z "$1" ]; then
-	echo "Error: No file provided for pacman hook"
-	echo "Usage: $0 <file>"
-	echo "Where <file> is the path to store the package list"
-	exit 1
-else
-	PKG_LIST="$1"
+PKG_LIST="${1:-$HOME/pkglist-$(cat /etc/hostname).txt}"
+
+# the hook updates only an existing file, so create it as a regular user
+if [ ! -f "$PKG_LIST" ]; then
+	/usr/bin/pacman -Qqe > "$PKG_LIST" || exit 1
+	echo "Created $PKG_LIST"
 fi
 
 COMMAND="[ -f $PKG_LIST ] && /usr/bin/pacman -Qqe > $PKG_LIST 2> /dev/null"

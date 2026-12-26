@@ -29,8 +29,7 @@
 !screenshot.png
 !00-keyboard.conf
 !30-touchpad.conf
-!pkglist-intel.txt
-!pkglist-nvidia.txt
+!pkglist-*.txt
 
 !Downloads
 Downloads/*
