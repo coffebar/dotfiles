@@ -6,7 +6,20 @@
 HOOK_DIR="/etc/pacman.d/hooks"
 HOOK_NAME="update-package-list-$USER.hook"
 PATH_TO_HOOK="$HOOK_DIR/$HOOK_NAME"
+
+# pacman runs hooks as root, so the directory and hooks must be writable by root only
 sudo mkdir -p "$HOOK_DIR"
+sudo chown root:root "$HOOK_DIR"
+sudo chmod 755 "$HOOK_DIR"
+
+# write stdin to a root-owned hook file, replacing an existing one
+write_hook() {
+	if [ -f "$1" ]; then
+		echo "Hook $(basename "$1") already exists"
+		echo "Will be overwritten"
+	fi
+	sudo install -o root -g root -m 644 /dev/stdin "$1"
+}
 
 # check if the user provided a file to store the package list
 if [ -z "$1" ]; then
@@ -20,13 +33,6 @@ fi
 
 COMMAND="[ -f $PKG_LIST ] && /usr/bin/pacman -Qqe > $PKG_LIST 2> /dev/null"
 
-sudo touch "$PATH_TO_HOOK"
-sudo chmod 777 "$PATH_TO_HOOK"
-if [ -f "$PATH_TO_HOOK" ]; then
-	echo "Hook $HOOK_NAME already exists"
-	echo "Will be overwritten"
-	echo "" > "$PATH_TO_HOOK"
-fi
 {
 	echo "[Trigger]"
 	echo "Operation = Install"
@@ -40,11 +46,7 @@ fi
 	echo "NeedsTargets"
 	echo "Depends = pacman"
 	echo "Depends = sh"
-} >> "$PATH_TO_HOOK"
-
-sudo chmod 755 "$PATH_TO_HOOK"
-sudo chown "$USER:$USER" "$PATH_TO_HOOK"
-sudo chown "$USER:$USER" "$HOOK_DIR"
+} | write_hook "$PATH_TO_HOOK"
 echo "Hook created at $PATH_TO_HOOK"
 
 # 2. Create a hook to clean the package cache
@@ -53,13 +55,6 @@ HOOK_NAME="clean_package_cache.hook"
 PATH_TO_HOOK="$HOOK_DIR/$HOOK_NAME"
 COMMAND="/usr/bin/paccache -rk3"
 
-sudo touch "$PATH_TO_HOOK"
-sudo chmod 777 "$PATH_TO_HOOK"
-if [ -f "$PATH_TO_HOOK" ]; then
-	echo "Hook $HOOK_NAME already exists"
-	echo "Will be overwritten"
-	echo "" > "$PATH_TO_HOOK"
-fi
 {
 	echo "[Trigger]"
 	echo "Operation = Install"
@@ -71,9 +66,5 @@ fi
 	echo "Description = Cleaning package cache"
 	echo "When = PostTransaction"
 	echo "Exec = $COMMAND"
-} >> "$PATH_TO_HOOK"
-
-sudo chmod 755 "$PATH_TO_HOOK"
-sudo chown "$USER:$USER" "$PATH_TO_HOOK"
-sudo chown "$USER:$USER" "$HOOK_DIR"
+} | write_hook "$PATH_TO_HOOK"
 echo "Hook created at $PATH_TO_HOOK"

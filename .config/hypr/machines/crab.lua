@@ -16,12 +16,17 @@ hl.workspace_rule({ workspace = "6", monitor = laptop_monitor })
 hl.workspace_rule({ workspace = "8", monitor = external_monitor })
 hl.workspace_rule({ workspace = "9", monitor = external_monitor })
 
-local laptop_monitor_selector = "desc:BOE 0x094C"
+-- selectors must be identical to the ones in modules/monitors.lua
+local laptop_panels = {
+	crab = { output = "desc:BOE 0x094C", mode = "1920x1200@60" },
+	e15p = { output = "desc:AU Optronics 0xE48D", mode = "1920x1080@60" },
+}
+local laptop_panel = laptop_panels[os.getenv("XDG_SESSION_OPT")] or laptop_panels.crab
 
 local function set_laptop_panel(enabled)
 	hl.monitor({
-		output = laptop_monitor_selector,
-		mode = "1920x1200@60",
+		output = laptop_panel.output,
+		mode = laptop_panel.mode,
 		position = "0x1440",
 		scale = "1",
 		disabled = not enabled,

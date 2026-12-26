@@ -102,11 +102,6 @@ hl.window_rule({ name = "cel-ws-chrome", match = { class = "google-chrome" }, wo
 hl.window_rule({ name = "cel-ws-slack", match = { class = "com.slack.Slack" }, workspace = "2 silent" })
 hl.window_rule({ name = "cel-ws-postman", match = { class = "Postman" }, workspace = "6 silent" })
 hl.window_rule({ name = "cel-ws-datagrip", match = { class = "jetbrains-datagrip" }, workspace = "9 silent" })
-hl.window_rule({
-	name = "cel-ws-meet-sharing",
-	match = { title = "^(meet%.google%.com is sharing your screen%.)$" },
-	workspace = "10 silent",
-})
 
 hl.bind("ALT + V", hl.dsp.submap("vpn"))
 hl.on("keybinds.submap", function(name)

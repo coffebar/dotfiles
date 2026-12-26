@@ -25,7 +25,7 @@
 .local/bin/
 .local/state/
 
-!ssh.py
+!ssh.pl
 !screenshot.png
 !00-keyboard.conf
 !30-touchpad.conf
@@ -50,7 +50,8 @@ Downloads/Telegram\ Desktop/*
 !.config/crab
 !.config/dunst
 !.config/github-copilot
-!.config/hyprland
+!.config/hypr
+.config/hypr/.claude/
 !.config/i3
 !.config/input-remapper
 !.config/input-remapper/presets

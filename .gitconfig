@@ -14,7 +14,7 @@
 [delta]
 	navigate = true
 [merge]
-	nflictstyle = diff3
+	conflictstyle = diff3
 [diff]
 	colorMoved = default
 [pull]

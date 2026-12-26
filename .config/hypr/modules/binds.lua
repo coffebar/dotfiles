@@ -57,7 +57,7 @@ hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tru
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
 
-hl.bind("mouse:275", hl.dsp.exec_cmd("wl-copy $(wl-paste -p)"))
+hl.bind("mouse:275", hl.dsp.exec_cmd("wl-paste -n -p | wl-copy"))
 hl.bind("mouse:276", hl.dsp.exec_cmd("wtype -M ctrl -M shift v -m ctrl -m shift"))
 
 hl.bind("SUPER + R", hl.dsp.submap("resize"))

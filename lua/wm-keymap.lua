@@ -10,15 +10,16 @@ if desktop_session and string.match(desktop_session, "i3") then
 	desktop_session = "i3"
 end
 
+-- quote a string so the shell always treats it as one literal argument
+local function shell_quote(str)
+	return "'" .. string.gsub(str, "'", "'\\''") .. "'"
+end
+
 local function dir_exists(path)
 	if not path or path == "" then
 		return false
 	end
-	if not string.match(path, "['#\"]") == nil then
-		-- checked for multiline before this function call
-		return false
-	end
-	return os.execute("test -d '" .. path .. "'")
+	return os.execute("test -d " .. shell_quote(path))
 end
 
 if key == "f" then
@@ -35,17 +36,21 @@ if key == "f" then
 	if not string.find(buff, "\n") and (fch == "/" or fch == "~") then
 		-- if clipboard has only 1 line
 		-- try to get directory path from it
+		buff = string.gsub(buff, "^~/", home .. "/")
+		if buff == "~" then
+			buff = home
+		end
 		if dir_exists(buff) then
 			dir = buff
 		else
-			dir = sys(string.format('dirname "%s"', buff))
+			dir = sys("dirname " .. shell_quote(buff))
 		end
 	end
 	if dir == "." or not dir_exists(dir) then
 		-- default directory to open
 		dir = home .. "/Downloads"
 	end
-	os.execute(string.format('thunar "%s" &', dir))
+	os.execute("thunar " .. shell_quote(dir) .. " &")
 elseif key == "t" then
 	-- switch to Telegram or open new instance on fail
 	if os.execute("flatpak list | grep -q com.slack.Slack") == true then
