@@ -47,7 +47,7 @@
         - name: Fallback GPU type if empty
           set_fact:
             gpu_type: "unknown"
-          when: gpu_type == "" or gpu_type is not defined
+          when: gpu_type is not defined or gpu_type | length == 0
 
         # Check for laptop battery to enable power management features
         # Battery presence affects which power optimization packages are installed

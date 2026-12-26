@@ -78,7 +78,7 @@
         - name: Display repository status if changes exist
           debug:
             msg: "Repository has local changes: {{ repo_status.stdout_lines }}"
-          when: repo_status.stdout != ""
+          when: repo_status.stdout | length > 0
 
     - name: Verify dotfiles repository is functional
       ansible.builtin.command: git --git-dir="{{ dotfiles_repo }}" --work-tree="{{ ansible_env.HOME }}" status

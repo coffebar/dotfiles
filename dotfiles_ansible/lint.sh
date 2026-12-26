@@ -40,7 +40,6 @@ if [[ ! -f .ansible-lint ]]; then
 profile: production
 strict: true
 offline: false
-parseable: true
 quiet: false
 verbosity: 1
 

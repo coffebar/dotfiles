@@ -17,7 +17,7 @@
 
     - name: Install essential base packages
       become: true
-      pacman:
+      community.general.pacman:
         name:
           - git
           - openssh
